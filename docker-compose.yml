@@ -1,0 +1,17 @@
+services:
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: sqlite:////data/educode.db
+      JWT_SECRET: ${JWT_SECRET:?defina JWT_SECRET}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-claude-haiku-5-5}
+      CORS_ORIGINS: https://aventuras.educodemaraba.com.br
+    volumes: [dbdata:/data]
+    expose: ["8000"]
+  frontend:
+    build: ./frontend
+    ports: ["80:80"]
+    depends_on: [backend]
+volumes:
+  dbdata:

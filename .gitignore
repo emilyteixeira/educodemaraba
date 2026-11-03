@@ -1,0 +1,19 @@
+# Documentos internos de sessão (mantidos fora do repositório público)
+docs/HANDOVER.md
+docs/HISTORICO_SESSAO_*.md
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+*.db
+
+# Node / Vite
+node_modules/
+dist/
+
+# Ambiente e SO
+.env
+.env.*
+.DS_Store
