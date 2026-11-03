@@ -4,6 +4,7 @@ import StudentGame from './pages/StudentGame'
 import TeacherLogin from './pages/TeacherLogin'
 import TeacherDashboard from './pages/TeacherDashboard'
 import Planner from './pages/Planner'
+import { TopBar } from './theme'
 
 function Home() {
   return (
@@ -22,6 +23,7 @@ function Home() {
 export default function App() {
   return (
     <BrowserRouter>
+      <TopBar />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/aluno" element={<StudentJoin />} />

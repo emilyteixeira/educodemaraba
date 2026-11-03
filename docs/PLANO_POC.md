@@ -1,6 +1,6 @@
 # EduCode Marabá — Plano técnico da PoC
 
-Versão 0.1 — 03/11/2026
+Versão 0.1
 
 ## 1. Objetivo da PoC
 Mostrar que o núcleo do EduCode funciona em infraestrutura limitada (lab Ubuntu + celulares):
@@ -13,13 +13,11 @@ Mostrar que o núcleo do EduCode funciona em infraestrutura limitada (lab Ubuntu
 - Ensino Médio e as demais séries do Fundamental II.
 
 ## 3. Decisões que a PoC respeita (inegociáveis)
-| Decisão | Origem |
-|---|---|
-| Sem IA generativa para alunos (<15 anos) | 02/11/2026 |
-| O aluno entra por PIN (sem e-mail ou senha); só o professor ou tutor faz login | handover |
-| Gamificação: XP, ranking por trio, eras e missões (Era 1 = Pensamento Computacional) | handover |
-| Stack: React + TypeScript (front), Python (back), banco SQL | handover |
-| Hospedagem: VPS Hostinger com Docker, `aventuras.educodemaraba.com.br` | handover |
+- Sem IA generativa para alunos (<15 anos).
+- O aluno entra por PIN (sem e-mail ou senha); só o professor ou tutor faz login.
+- Gamificação: XP, ranking por trio, eras e missões (Era 1 = Pensamento Computacional).
+- Stack: React + TypeScript (front), Python (back), banco SQL.
+- Hospedagem: VPS com Docker.
 
 ## 4. Arquitetura
 - `frontend/`: Vite + React 18 + TS, porta **5173**; proxy `/api` → 8000.
@@ -57,7 +55,7 @@ Mostrar que o núcleo do EduCode funciona em infraestrutura limitada (lab Ubuntu
 ## 9. Cronograma sugerido
 | Semana | Entrega |
 |---|---|
-| 1 | Revisar o banco de questões da Era 1 com o tutor Hernandes |
-| 2 | Deploy na VPS (Docker) + teste técnico no IFPA CMI |
-| 3 | Ajustes de UX após o teste; aplicação no 6º ano da João Anastácio |
+| 1 | Revisar o banco de questões da Era 1 com os tutores da turma |
+| 2 | Deploy na VPS (Docker) + teste técnico em ambiente controlado |
+| 3 | Ajustes de UX após o teste; aplicação em turma piloto do 6º ano |
 | 4 | Coleta de dados (só alunos com consentimento) e relatório |

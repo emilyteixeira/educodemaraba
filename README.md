@@ -1,16 +1,39 @@
-# EduCode Marabá — PoC
+# EduCode Marabá
 
-O núcleo do TCC: o **Planejador** (IA só para o professor) + o **Aventuras do Edu** (gamificação, com adaptação e tutor offline por regras).
-O plano completo está em `docs/PLANO_POC.md`; o contexto para retomar o trabalho, em `docs/HANDOVER.md`.
+Plataforma de apoio ao ensino de Computação na rede pública, em duas frentes:
 
-## Rodar localmente
-| Passo | Comando / valor |
+- **Professor:** planejador de aulas com sugestões de metodologia e recursos, e painel de acompanhamento da turma.
+- **Aluno:** missões gamificadas com níveis adaptativos, dicas progressivas e ranking por trio. O aluno entra com o PIN da turma, sem cadastro.
+
+> Prova de conceito (PoC). Mais detalhes em [`docs/PLANO_POC.md`](docs/PLANO_POC.md).
+
+## Stack
+
+React + TypeScript (Vite) · Python (FastAPI + SQLAlchemy) · SQLite
+
+## Como rodar
+
+```bash
+# backend (porta 8000)
+cd backend && pip install -r requirements.txt && uvicorn app.main:app --port 8000
+
+# frontend (porta 5173)
+cd frontend && npm install && npm run dev
+```
+
+Testes: `cd backend && pytest -q`
+
+## Variáveis de ambiente
+
+| Variável | Uso |
 |---|---|
-| Backend | `cd backend && pip install -r requirements.txt && uvicorn app.main:app --port 8000` |
-| Frontend | `cd frontend && npm install && npm run dev` → http://localhost:5173 |
-| Testes | `cd backend && pytest -q` (9 testes) |
-| Login demo | `professora@educode.local` / `educode123` |
-| IA do Planejador | `ANTHROPIC_API_KEY=...` (opcional; sem a chave, usa o catálogo por regras) |
+| `DATABASE_URL` | Banco SQL (padrão: `sqlite:///./educode.db`) |
+| `JWT_SECRET` | Segredo para assinar os tokens (obrigatório em produção) |
+| `ANTHROPIC_API_KEY` | Opcional: ativa as sugestões de IA no planejador; sem ela, o planejador usa regras |
+| `CORS_ORIGINS` | Origens permitidas, separadas por vírgula |
 
-## Deploy (VPS Hostinger)
-`JWT_SECRET=<aleatório> docker compose up -d --build` → nginx na porta 80 (TLS/HTTPS a configurar à parte).
+## Deploy
+
+```bash
+JWT_SECRET=<valor-aleatório> docker compose up -d --build
+```
