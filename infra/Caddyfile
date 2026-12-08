@@ -1,0 +1,5 @@
+# HTTPS automático (Let's Encrypt). O nginx do frontend repassa /api ao backend.
+{$DOMAIN} {
+	encode gzip
+	reverse_proxy frontend:80
+}

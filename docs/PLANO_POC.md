@@ -20,7 +20,7 @@ Mostrar que o núcleo do EduCode funciona em infraestrutura limitada (lab Ubuntu
 - Hospedagem: VPS com Docker.
 
 ## 4. Arquitetura
-- `frontend/`: Vite + React 18 + TS, porta **5173**; proxy `/api` → 8000.
+- `frontend/`: Vite + React 19 + TS, porta **5173**; proxy `/api` → 8000.
 - `backend/`: FastAPI + SQLAlchemy 2, porta **8000**; SQLite em `backend/educode.db` (`DATABASE_URL` configurável).
 - Autenticação: JWT HS256. Professor: 8 h. Aluno: 4 h, emitido no ingresso por PIN (`role=student`).
 - LLM do Planejador: provedor plugável (`LLM_PROVIDER=anthropic|regras`). Sem `ANTHROPIC_API_KEY`, usa o **catálogo de regras** (fallback offline).
