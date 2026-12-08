@@ -1,6 +1,7 @@
 # Documentos internos de sessão (mantidos fora do repositório público)
 docs/HANDOVER.md
 docs/HISTORICO_SESSAO_*.md
+docs/DEPLOY.md
 
 # Python
 __pycache__/
