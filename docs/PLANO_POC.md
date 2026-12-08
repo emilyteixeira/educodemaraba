@@ -81,3 +81,13 @@ O motor ao vivo do anexo (`aventuras-educode-maraba`, `apps/api/app/game/engine.
 | D7 | Banco nos testes | SQLite; PostgreSQL descartável (pgserver, como no anexo); ambos | ambos: SQLite rápido + PostgreSQL antes do deploy |
 | D8 | Concorrência por sala | `asyncio.Lock` em memória (1 processo); `SELECT ... FOR UPDATE` | lock em memória com 1 worker do uvicorn; rever se escalar |
 | D9 | Backup | `pg_dump` diário cifrado (padrão do anexo); volume Docker apenas | padrão do anexo |
+
+## 11. Incorporação do Aventuras ao vivo: decisões sobre o nginx (WebSocket)
+O motor ao vivo usa WebSocket em `/ws/sessions/{code}` e valida a origem comparando `Origin` com `Host`/`X-Forwarded-Host` (`_origin_ok` no anexo). O nginx atual (`frontend/nginx.conf`) só repassa `/api/` e não faz upgrade de conexão. O Caddy já repassa WebSocket sem configuração extra.
+
+| # | Decisão | Opções | Sugestão |
+|---|---|---|---|
+| N1 | Quem serve estáticos e faz proxy | (a) manter o nginx no container do frontend e adicionar `location /ws/`; (b) remover o nginx e deixar o Caddy servir estáticos, `/api` e `/ws`; (c) FastAPI servir o `dist` (container único, como no anexo) | (a): menor mudança, e o modo LAN continua sem depender do Caddy |
+| N2 | Cabeçalhos do `/ws/` (se N1 = a) | `proxy_http_version 1.1`; `Upgrade $http_upgrade`; `Connection "upgrade"`; `Host $host` | todos; sem `Host` a checagem de origem recusa a conexão |
+| N3 | Timeout de conexão parada | `proxy_read_timeout` padrão (60 s); 3600 s; ping da aplicação | 3600 s + ping da aplicação a cada 25–30 s |
+| N4 | IP real do aluno nos logs | `X-Forwarded-For`/`X-Real-IP` no nginx e no Caddy; não registrar | repassar só para logs técnicos; não associar a apelido (dados mínimos) |
