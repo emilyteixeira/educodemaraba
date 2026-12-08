@@ -59,3 +59,25 @@ Mostrar que o núcleo do EduCode funciona em infraestrutura limitada (lab Ubuntu
 | 2 | Deploy na VPS (Docker) + teste técnico em ambiente controlado |
 | 3 | Ajustes de UX após o teste; aplicação em turma piloto do 6º ano |
 | 4 | Coleta de dados (só alunos com consentimento) e relatório |
+
+## 10. Incorporação do Aventuras ao vivo: decisões sobre o banco
+O motor ao vivo do anexo (`aventuras-educode-maraba`, `apps/api/app/game/engine.py`) usa SQLAlchemy **async** (asyncpg) e `asyncio.Lock` por sala. O EduCode usa SQLAlchemy **síncrono** + SQLite.
+
+### 10.1 Já decidido (08/12/2026)
+- Banco **síncrono** em todo o EduCode.
+- **PostgreSQL** no lugar do SQLite.
+- Sem IA generativa para alunos, inclusive na futura turma de até 18 anos (IFPA).
+- Domínio atual mantido por enquanto.
+
+### 10.2 A decidir
+| # | Decisão | Opções | Sugestão |
+|---|---|---|---|
+| D1 | Acesso ao banco no WebSocket (async) | (a) sessão síncrona via `asyncio.to_thread` só nos checkpoints; (b) módulo ao vivo async + REST sync (dois engines); (c) partida só em memória, grava no fim | (a): mantém um engine; estado da partida já fica em memória |
+| D2 | Checkpoints de escrita da partida | por resposta; por fim de missão; só no fim da sessão | por resposta (XP e acertos não se perdem em queda do container) |
+| D3 | Driver PostgreSQL | psycopg 3 (`postgresql+psycopg://`); psycopg2 | psycopg 3 |
+| D4 | Pool e threadpool | `pool_size`/`max_overflow` vs. 40 threads do FastAPI | `pool_size=10`, `max_overflow=10`, `pool_pre_ping=True` (sala de ~35 alunos) |
+| D5 | Esquema e migrações | `create_all()` (atual); Alembic; script próprio como no anexo | Alembic: `create_all()` não altera colunas existentes |
+| D6 | Dados atuais em SQLite | descartar (PoC/seed); migrar | descartar e recriar pelo `seed.py`, se não houver dados reais |
+| D7 | Banco nos testes | SQLite; PostgreSQL descartável (pgserver, como no anexo); ambos | ambos: SQLite rápido + PostgreSQL antes do deploy |
+| D8 | Concorrência por sala | `asyncio.Lock` em memória (1 processo); `SELECT ... FOR UPDATE` | lock em memória com 1 worker do uvicorn; rever se escalar |
+| D9 | Backup | `pg_dump` diário cifrado (padrão do anexo); volume Docker apenas | padrão do anexo |
